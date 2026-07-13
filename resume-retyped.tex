@@ -94,7 +94,16 @@ HTML; CSS; IPv4 and IPv6 networking; strong verbal and written communication ski
 	\item Aided product management in design of customer facing flows
 	\item helped analyze and debug NLU classification of customer inputs to correct issues in training data and agent flow designs (n.b. debit card and credit card nlu confusions etc.)
 	\item Documented NLU model risk and compliance with internal regulations
-	\item Maintained PII scanning and masking service
+	\item Maintained PII scanning and masking service.  FastAPI system that ran on EKS providing a Rest API using 
+    \begin{compactitem}
+    \item Service made with FastAPI providing bulk and real time masking for files, logs, and customer chat sessions
+      \begin{compactitem}
+      \item Bulk file handling via secure encrypted S3 buckets where no human ever ha=s key access to view data between systems
+      \item Live log processing that scrubbed anything going from the service to Splunk, Datadog, Cloudwatch and Dynatrace
+      \item Real time chat session processing before messages are sent to the datalake via Kafka for internal, compliance and regulatory
+      \end{compactitem}
+    \item Swagger documentation along with OpenAPI maintained for aiding integration with other internal teams
+    \end{compactitem}
 	\item Led organizational migration from one AWS account to another line of business (Tech to Customer Service) with minimal downtime
 	\item Aided in decommissioning the Rasa agent project by planning migration to a new vendor platform
 
@@ -147,7 +156,7 @@ HTML; CSS; IPv4 and IPv6 networking; strong verbal and written communication ski
 
 \affiliation[Senior Software Engineer]{Sold.com}{2018-2019}
 \begin{compactitem}
-\item Backend service development: Java and Python
+\item Backend service development: Java and Python using REST Apis built in SpringBoot and Flask
 \item Middle-ware Node.js work to securely and safely expose backend services to the outside world
 \item Frontend work redesigning key parts of functionality and UX.
 \item Created address matching and normalization service
@@ -173,13 +182,17 @@ HTML; CSS; IPv4 and IPv6 networking; strong verbal and written communication ski
   \item Thoroughly documented both architecture and functionality in system
   \item Helped DevOps team to properly upgrade and deploy legacy system onto upgraded platforms
   \end{compactitem}
-\item Drove primary back-end development of new features and products
+\item Drove primary back-end development of new features and products.
+  \begin{compactitem}
+  \item Back-end Rest API written using Perl and a PSGI framework (similar in design to Python Flask)
+  \item API provided Search, Flight Scheduling and Planning, and customer booking operations
+  \end{compactitem}
 \item Integrated new vendor systems with the legacy back-ends
 \end{compactitem}
 
 \affiliation[Senior Software Engineer]{Ziprecruiter}{2016}
 \begin{compactitem}
-\item Updated account creation flow back-end code to handle new flows to aid in user conversions
+\item Updated account creation flow back-end REST API code to handle new flows to aid in user conversions
 \item Designed an internal service for secure resume and document conversion
   \begin{compactitem}
   \item New internal service replaced an external one that was costing a significant amount to run
@@ -198,7 +211,7 @@ HTML; CSS; IPv4 and IPv6 networking; strong verbal and written communication ski
   \item Grasshopper via Twilio
   \item Vonage, AT\&T, Time Warner, et al.
   \end{compactitem}
-\item Helped architect internal API/Reporting and Analytics engine
+\item Helped architect internal Rest API/Reporting and Analytics engine built in Perl
 \item Created automated text messaging system based on scheduled hours for clients
 \item Designed and developed a system for managing and heuristically detecting burned IP addresses for crawling various data sources 
 \end{compactitem}
@@ -206,6 +219,9 @@ HTML; CSS; IPv4 and IPv6 networking; strong verbal and written communication ski
 \affiliation[Lead Developer/Team Lead/Scrum Master]{Rent.com}{2012-2014}
 \begin{compactitem}
 \item Lead the integration of Rent.com property management systems with Salesforce.com to replace internal sales tools.
+  \begin{compactitem}
+  \item Worked on the Rest API integration to enable search results to be provided back to Apartments.com/Rentpath before final datacenter and database redesign
+  \end{compact}
 \item Integrated Rent.com systems with parent company property management systems.
 \item Lead the move between data centers migrating almost all production systems.
   \begin{compactitem}
