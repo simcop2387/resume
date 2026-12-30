@@ -1,0 +1,191 @@
+% resume.tex
+%
+% (c) 2007 Ryan Voots <simcop2387@yahoo.com>
+% $Id: resume.tex,v 1.7 2007/05/19 22:36:29 ryan Exp $
+%
+
+\documentclass[table,tmargin=1in,bmargin=1in,letterpaper]{resume}
+\usepackage{microtype}
+
+% my info
+\author{Ryan Voots}
+\phone{678-551-2387}
+\email{ryan@voots.org}
+\webpage{http://github.com/simcop2387}
+\streetaddress{3000 Chestnut Grove Ln. APT 3308}
+\citystatezip{Matthews, NC 28104}
+% \citystatezip{  }
+
+\usepackage{geometry}
+
+	\addtolength{\oddsidemargin}{-.5in}
+	\addtolength{\evensidemargin}{-.5in}
+	\addtolength{\topmargin}{-.5in}
+
+	\addtolength{\textwidth}{1.0in}
+	\addtolength{\textheight}{1.375in}
+
+% is this the real life?  is this just fantasy?
+\usepackage[unicode=true, 
+ bookmarks=true,bookmarksnumbered=false,bookmarksopen=false,
+ breaklinks=true,pdfborder={0 0 1},backref=false,colorlinks=true]
+ {hyperref}
+\hypersetup{pdftitle={Ryan Voots Resume},
+ pdfauthor={Ryan Voots},
+ pdfsubject={If you're reading this, I made this in LaTeX and I'm glad you're really scouring my resume.},
+ pdfkeywords={resume, are, you, really, a, search, engine}}
+
+
+% For more compact lists.
+\usepackage{paralist}
+
+\usepackage{colortbl}
+
+\definecolor{lightgray}{gray}{0.95}
+\definecolor{darkgray}{gray}{0.90}
+
+% for urls
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks,%
+    citecolor=black,%
+    filecolor=black,%
+    linkcolor=black,%
+    urlcolor=blue
+}
+
+% Multi-colored rules! (John Q is desperate)
+\definecolor{ruleendcolor}{rgb}{0.2, 0.2, 0.6}
+
+\begin{document}
+
+\maketitle
+\vspace{0.1in}
+
+\section{Skills}
+\begin{description}
+\item[Programming Languages:]
+Perl, Python, JavaScript (Node, react and others), C/C++, SQL
+\item[Operating Systems:]
+Linux, Windows, some OS X
+\item[Applications and Libraries:]
+PostgreSQL, MySQL, RabbitMQ, Nginx, Apache, Lighttpd, Git, CVS, Subversion, some previous Oracle experience
+\item[Miscellaneous:]
+HTML; CSS; IPv4 and IPv6 networking; strong verbal and written communication skills; excellent troubleshooting, problem solving, and debugging skills; very fast at getting up to speed on existing systems.
+\end{description}
+
+\section{Experience}
+
+\subsection{Work History}
+
+\affiliation{Team Lead}{Ally Financial Inc.}{May 2021-Jan 2026}
+\begin{compactitem}
+\item Banking and Auto Customer Service Bots
+	\begin{compactitem}
+	\item Redesigned customer authentication mechanism to increase security and remove race conditions
+	\item Migration from Amazon Lex to more capable and flexible Rasa based conversation agent
+	\item Completed Ally Auto customer service bot agent
+	\item Significantly expanded Banking side of customer service agent
+		\begin{compactitem}
+		\item Expanded time-relevant tax-based customer help by adding automatic and dynamic content to address common customer issues
+		\item Deeply integrated multiple banking systems into the agent, enabling customers to replace debit cards, check wire transfer status, and resolve other common issues
+		\end{compactitem}
+	\end{compactitem}
+	\item Aided product management in design of customer facing flows
+	\item helped analyze and debug NLU classification of customer inputs to correct issues in training data and agent flow designs (n.b. debit card and credit card nlu confusions etc.)
+	\item Documented NLU model risk and compliance with internal regulations
+	\item Maintained PII scanning and masking service.  FastAPI system that ran on EKS providing a Rest API using 
+    \begin{compactitem}
+    \item Service made with FastAPI providing bulk and real time masking for files, logs, and customer chat sessions
+      \begin{compactitem}
+      \item Bulk file handling via secure encrypted S3 buckets where no human ever ha=s key access to view data between systems
+      \item Live log processing that scrubbed anything going from the service to Splunk, Datadog, Cloudwatch and Dynatrace
+      \item Real time chat session processing before messages are sent to the datalake via Kafka for internal, compliance and regulatory
+      \end{compactitem}
+    \item Swagger documentation along with OpenAPI maintained for aiding integration with other internal teams
+    \end{compactitem}
+	\item Led organizational migration from one AWS account to another line of business (Tech to Customer Service) with minimal downtime
+	\item Aided in decommissioning the Rasa agent project by planning migration to a new vendor platform
+
+	\item Technologies in use at Ally: 
+		\begin{compactitem}
+			\item Terraform for managing AWS deployments
+			\item Gitlab CI/CD pipelines for managing environments and deployments with Terraform
+			\item Python used in the original Amazon Lex backend until it's deprecation and decommisioning
+			\item Rasa chat framework, a Python based chat flow management framework
+			\item Python used in Amazon Sagemaker for handling the training of the B.E.R.T. transformer model used for user intent classification
+		\end{compactitem}
+\end{compactitem}
+
+\affiliation[DevOps Contractor]{ThinkIQ}{March 2020-June 2020}
+\begin{compactitem}
+\item Main Project - Rearchitecting deployment stack
+  \begin{compactitem}
+  \item Original architecture had lots of overhead, deploying about a dozen pieces in containers in kubernetes.  Including production databases.  This lead to performance and capacity issues on customer systems
+  \item I redesigned the system to be deployable as a single VM image, reducing overhead and making hosted database solutions such as Amazon RDS and Azure Database easier to use.
+  \item Helped consolidate the design of internal scripting systems using python to have a single managed environment on the new VM images.  Previously there were multiple copies of python depending on which part of the system an action was started from, each with their own copies of installed modules and vendor libraries that were frequently different versions.
+  \end{compactitem}
+\item Developer Support
+  \begin{compactitem}
+  \item Provided experienced code reviews for vendor python libraries and code.
+  \item Assisted in securing the design of the authentication system combing GraphQL and the existing CMS (Joomla) so that future API clients can be authenticated securely among services using JWT tokens.
+  \end{compactitem}
+\item Customer Production Systems
+  \begin{compactitem}
+  \item Setup additional monitoring for production systems (Healthchecks.io + PagerDuty)
+  \item Diagnosed overcommited customer systems that were having intermittent issues with IO availability
+  \item Normal maintenance ensuring customer backups were working properly and testing restoration functionality of systems onto internal staging systems  
+  \end{compactitem}
+\end{compactitem}
+
+Further employment information available on request.
+
+\vspace{0.2in}
+\subsection{Open Source Work}
+
+\affiliation[~]{GitHub}{~}
+\begin{compactitem}
+\item You can also find many more projects on my GitHub account at \url{https://github.com/simcop2387/} and as the perlbot project at \url{https://github.com/perlbot/}
+\end{compactitem}
+
+\affiliation[Creator, Lead Designer, and Lead Developer]{App::EvalserverAdvanced}{2006? - Present}
+\begin{compactitem}
+\item App::EvalserverAdvanced is an application sandbox and ephemeral container system that allows secure and safe execution of arbitrary programs and source code.  It's currently powering teaching and learning tools for the Perl community on IRC and \url{https://perl.bot/}. 
+\item The sandbox and container are completely configurable to allow for multiple security contexts and environments for different applications and requirements.
+\item The server has a formally defined protocol allowing for asynchronous job creation and reporting.  This allows both parallel running of applications and in theory priority based queuing of jobs based on desired priority and session history.
+\item More Information: \url{https://metacpan.org/pod/App::EvalServerAdvanced} and \url{https://github.com/perlbot/}
+\end{compactitem}
+
+\affiliation[Creator, Lead Designer, and Lead Developer]{Farnsworth Programming Language}{2008-}
+\begin{compactitem}
+\item Farnsworth is a dynamically typed functional and imperative programming language.  
+It is being designed for applied mathematics and physics.  Currently has a working implementation 
+consisting of 26,000 lines of code, including a testing suite for the parts of the language that are finalized.
+\item More Information: \url{https://www.simcop2387.info/}
+\end{compactitem}
+
+\affiliation[Creator, Lead Programmer]{AutoSub}{2009}
+
+\begin{compactitem}
+\item A project to aide in the creation of closed captions by identifying portions of 
+video that contain human speech using various types of signal analysis.
+\item More Information: \url{https://github.com/simcop2387/autosub}
+\end{compactitem}
+
+\affiliation[Creator, Lead Programmer]{MediaSched}{2005-}
+
+\begin{compactitem}
+\item MediaSched is a program for easily running any kind of scheduled and unscheduled media playback.  Supporting the use of existing calendar/scheduling software for the selection of simple to complex play lists.
+\item More Information: \url{http://github.com/simcop2387/MediaSched}
+\end{compactitem}
+
+
+\section{References}
+\begin{tabular}{lll}
+	\rowcolor{white} Stephen Davis & Project Manager at Ally & 864-612-0319 \\
+	\rowcolor{lightgray} Anita Sarkar & Director at Ally & 980-328-5528 \\
+	\rowcolor{white} Kaitlyn Parkhurst & Senior Software Engineer at Fly.io (previously at Intellisurvey) & symkat@symkat.com 818-661-0737 \\
+	\rowcolor{lightgray} Jeff Yoak & Project Manager and Consultant & jeff@yoak.com 626-705-6996 \\
+	\rowcolor{white} Ben Tilly & Software Engineer at ThinkIQ & btilly@gmail.com 917-838-9491
+\end{tabular}
+\end{document}
